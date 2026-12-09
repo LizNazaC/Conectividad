@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Conectividad.csproj" />
+  <Project Path="Unidad9Conectividad/Unidad9Conectividad.csproj" />
+</Solution>

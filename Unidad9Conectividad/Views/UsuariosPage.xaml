@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewModels="clr-namespace:Unidad9Conectividad.ViewModels"
+             xmlns:models="clr-namespace:Unidad9Conectividad.Models"
+             x:Class="Unidad9Conectividad.Views.UsuariosPage"
+             x:DataType="viewModels:UsuariosViewModel"
+             Title="Usuarios"
+             BackgroundColor="#F3F6F8">
+    <Grid RowDefinitions="Auto,*">
+        <Border Grid.Row="0"
+                BackgroundColor="#B42318"
+                Padding="16,10"
+                IsVisible="{Binding IsDisconnected}"
+                StrokeThickness="0">
+            <Label Text="Sin conexión a internet"
+                   TextColor="White"
+                   FontAttributes="Bold"
+                   HorizontalTextAlignment="Center" />
+        </Border>
+
+        <CollectionView Grid.Row="1"
+                        ItemsSource="{Binding Usuarios}"
+                        SelectionMode="None"
+                        ItemSizingStrategy="MeasureAllItems">
+            <CollectionView.Header>
+                <VerticalStackLayout Padding="24,24,24,12" Spacing="8">
+                    <Label Text="Usuarios"
+                           FontSize="32"
+                           FontAttributes="Bold"
+                           TextColor="#123B5D" />
+                    <Label Text="Consulta de información desde servicios web"
+                           FontSize="15"
+                           TextColor="#526574" />
+                    <Button Text="Actualizar"
+                            Command="{Binding ActualizarCommand}"
+                            BackgroundColor="#167D8D"
+                            TextColor="White"
+                            CornerRadius="14"
+                            FontAttributes="Bold"
+                            HeightRequest="50"
+                            Margin="0,10,0,0" />
+                    <ActivityIndicator IsRunning="{Binding IsLoading}"
+                                       IsVisible="{Binding IsLoading}"
+                                       Color="#167D8D"
+                                       HorizontalOptions="Center"
+                                       Margin="0,8" />
+                    <Border IsVisible="{Binding HasError}"
+                            BackgroundColor="#FFF1F0"
+                            Stroke="#F2B8B5"
+                            StrokeShape="RoundRectangle 16"
+                            Padding="16">
+                        <VerticalStackLayout Spacing="12">
+                            <Label Text="{Binding ErrorMessage}"
+                                   TextColor="#8F1D18"
+                                   FontSize="14" />
+                            <Button Text="Reintentar"
+                                    Command="{Binding ReintentarCommand}"
+                                    BackgroundColor="#B42318"
+                                    TextColor="White"
+                                    CornerRadius="12"
+                                    HorizontalOptions="Start" />
+                        </VerticalStackLayout>
+                    </Border>
+                </VerticalStackLayout>
+            </CollectionView.Header>
+            <CollectionView.EmptyView>
+                <Grid Padding="24">
+                    <Label Text="No hay usuarios para mostrar."
+                           IsVisible="{Binding IsEmpty}"
+                           TextColor="#526574"
+                           HorizontalTextAlignment="Center"
+                           VerticalTextAlignment="Center" />
+                </Grid>
+            </CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:Usuario">
+                    <Border Margin="20,6"
+                            Padding="18"
+                            BackgroundColor="White"
+                            Stroke="#E2E9ED"
+                            StrokeShape="RoundRectangle 18">
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="{Binding Nombre}"
+                                   FontSize="19"
+                                   FontAttributes="Bold"
+                                   TextColor="#123B5D" />
+                            <Label Text="{Binding Correo, StringFormat='✉  {0}'}"
+                                   FontSize="14"
+                                   TextColor="#344955" />
+                            <Label Text="{Binding Telefono, StringFormat='☎  {0}'}"
+                                   FontSize="14"
+                                   TextColor="#344955" />
+                            <Label Text="{Binding Ciudad, StringFormat='⌖  {0}'}"
+                                   FontSize="14"
+                                   TextColor="#344955" />
+                        </VerticalStackLayout>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>
